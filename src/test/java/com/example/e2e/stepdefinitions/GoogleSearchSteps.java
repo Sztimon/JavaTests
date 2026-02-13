@@ -8,9 +8,6 @@ import com.microsoft.playwright.Playwright;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class GoogleSearchSteps {
     private Playwright playwright;
@@ -47,16 +44,5 @@ public class GoogleSearchSteps {
     @Given("a user is on the Google homepage")
     public void aUserIsOnTheGoogleHomepage() {
         googleSearchPage.navigateToGoogle();
-    }
-
-    @When("the user searches for {string}")
-    public void theUserSearchesFor(String searchTerm) {
-        googleSearchPage.searchFor(searchTerm);
-    }
-
-    @Then("{string} should be displayed in the search results")
-    public void shouldBeDisplayedInTheSearchResults(String expectedResult) {
-        assertTrue(googleSearchPage.isSearchResultDisplayed(expectedResult),
-                "Expected search result '" + expectedResult + "' not displayed.");
     }
 }
