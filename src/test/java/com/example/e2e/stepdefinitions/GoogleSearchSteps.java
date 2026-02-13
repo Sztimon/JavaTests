@@ -1,6 +1,7 @@
 package com.example.e2e.stepdefinitions;
 
 import com.example.e2e.pages.GoogleSearchPage;
+import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Page;
@@ -19,7 +20,7 @@ public class GoogleSearchSteps {
     @Before
     public void setUp() {
         playwright = Playwright.create();
-        browser = playwright.chromium().launch(); // You can choose .firefox(), .webkit()
+        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false)); // Launch in headed mode
         context = browser.newContext();
         page = context.newPage();
         googleSearchPage = new GoogleSearchPage(page);
